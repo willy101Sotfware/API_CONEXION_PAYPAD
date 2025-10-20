@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador de Conexiones Remotas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Administrador de Conexiones Remotas</h1>
+        
+        <!-- Formulario para grupos PAYPAD -->
+        <div class="section">
+            <h2>Grupos PAYPAD</h2>
+            <form id="groupForm">
+                <input type="hidden" id="groupId" value="">
+                
+                <div class="form-group">
+                    <label for="nombreGrupo">Nombre del Grupo *</label>
+                    <input type="text" id="nombreGrupo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="descripcionGrupo">Descripción</label>
+                    <textarea id="descripcionGrupo" rows="3"></textarea>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit">Guardar Grupo</button>
+                    <button type="button" id="clearGroupBtn">Limpiar</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Lista de grupos -->
+        <div class="section">
+            <h2>Grupos Existentes</h2>
+            <table id="groupsTable">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Conexiones</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Formulario para conexiones -->
+        <div class="section">
+            <h2>Conexiones</h2>
+            <form id="connectionForm">
+                <input type="hidden" id="connectionId" value="">
+                
+                <div class="form-group">
+                    <label for="grupoId">Grupo *</label>
+                    <select id="grupoId" required>
+                        <option value="">Seleccione un grupo</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="nombreMaquina">Nombre de la Máquina *</label>
+                    <input type="text" id="nombreMaquina" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="teamViewerId">TeamViewer ID</label>
+                        <input type="text" id="teamViewerId">
+                    </div>
+                    <div class="form-group">
+                        <label for="teamViewerPassword">TeamViewer Contraseña</label>
+                        <div class="password-container">
+                            <input type="password" id="teamViewerPassword" class="password-field">
+                            <button type="button" class="toggle-password" data-target="teamViewerPassword">Mostrar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="anyDeskId">AnyDesk ID</label>
+                        <input type="text" id="anyDeskId">
+                    </div>
+                    <div class="form-group">
+                        <label for="anyDeskPassword">AnyDesk Contraseña</label>
+                        <div class="password-container">
+                            <input type="password" id="anyDeskPassword" class="password-field">
+                            <button type="button" class="toggle-password" data-target="anyDeskPassword">Mostrar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rustDeskId">RustDesk ID</label>
+                        <input type="text" id="rustDeskId">
+                    </div>
+                    <div class="form-group">
+                        <label for="rustDeskPassword">RustDesk Contraseña</label>
+                        <div class="password-container">
+                            <input type="password" id="rustDeskPassword" class="password-field">
+                            <button type="button" class="toggle-password" data-target="rustDeskPassword">Mostrar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ip">Dirección IP</label>
+                        <input type="text" id="ip">
+                    </div>
+                    <div class="form-group">
+                        <label for="claveEscritorioRemoto">Clave Escritorio Remoto</label>
+                        <div class="password-container">
+                            <input type="password" id="claveEscritorioRemoto" class="password-field">
+                            <button type="button" class="toggle-password" data-target="claveEscritorioRemoto">Mostrar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit">Guardar Conexión</button>
+                    <button type="button" id="clearConnectionBtn">Limpiar</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Lista de conexiones -->
+        <div class="section">
+            <h2>Conexiones por Grupo</h2>
+            <div class="form-group">
+                <label for="filterGroupId">Filtrar por Grupo:</label>
+                <select id="filterGroupId">
+                    <option value="">Todos los grupos</option>
+                </select>
+                <button id="loadConnectionsBtn">Cargar Conexiones</button>
+            </div>
+            
+            <table id="connectionsTable">
+                <thead>
+                    <tr>
+                        <th>Grupo</th>
+                        <th>Máquina</th>
+                        <th>TeamViewer</th>
+                        <th>AnyDesk</th>
+                        <th>RustDesk</th>
+                        <th>IP</th>
+                        <th>Contraseñas</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
